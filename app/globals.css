@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-emerald-950: #022c22;
+  --color-emerald-900: #064e3b;
+  --color-emerald-800: #065f46;
+  --color-emerald-700: #047857;
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-50: #ecfdf5;
+  --color-bark-900: #2c1810;
+  --color-bark-800: #3d2317;
+  --color-bark-700: #553320;
+  --color-bark-600: #6d4529;
+  --color-gold-500: #d4a843;
+  --color-gold-400: #e0be6a;
+  --color-gold-300: #ebd494;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes gallery-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gallery-content {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes gallery-close {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+}
+
+.gallery-overlay-enter {
+  animation: gallery-backdrop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.gallery-content-enter {
+  animation: gallery-content 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.gallery-overlay-exit {
+  animation: gallery-close 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes img-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.gallery-img-reveal > * {
+  opacity: 0;
+  animation: img-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.gallery-img-reveal > *:nth-child(1) { animation-delay: 0.15s; }
+.gallery-img-reveal > *:nth-child(2) { animation-delay: 0.22s; }
+.gallery-img-reveal > *:nth-child(3) { animation-delay: 0.29s; }
+.gallery-img-reveal > *:nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
